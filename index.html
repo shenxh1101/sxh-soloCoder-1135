@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>语法结构解谜游戏 - 学习编程从修复错误开始</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components/code-editor.css">
+    <link rel="stylesheet" href="css/components/sandbox.css">
+    <link rel="stylesheet" href="css/components/modal.css">
+    <link rel="stylesheet" href="css/themes/dark.css" id="theme-dark">
+    <link rel="stylesheet" href="css/themes/light.css" id="theme-light" disabled>
+</head>
+<body class="theme-dark">
+    <div class="app-container">
+        <header class="top-bar">
+            <div class="top-bar-left">
+                <div class="logo">
+                    <span class="logo-icon">⌨️</span>
+                    <span class="logo-text">语法解谜</span>
+                </div>
+                <div class="level-badge">
+                    <span class="level-label">关卡</span>
+                    <span class="level-value" id="current-level">1</span>
+                    <span class="level-separator">/</span>
+                    <span class="level-total" id="total-levels">10</span>
+                </div>
+            </div>
+            
+            <div class="top-bar-center">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+            
+            <div class="top-bar-right">
+                <div class="stat-item score">
+                    <span class="stat-icon">⭐</span>
+                    <span class="stat-label">得分</span>
+                    <span class="stat-value" id="score">0</span>
+                </div>
+                <div class="stat-item lives">
+                    <span class="stat-icon">❤️</span>
+                    <span class="stat-label">生命</span>
+                    <span class="stat-value" id="lives">3</span>
+                </div>
+                <button class="icon-btn" id="theme-toggle" title="切换主题">
+                    <span class="icon" id="theme-icon">🌙</span>
+                </button>
+                <button class="icon-btn" id="custom-level-btn" title="自定义关卡">
+                    <span class="icon">➕</span>
+                </button>
+                <button class="icon-btn" id="restart-btn" title="重新开始">
+                    <span class="icon">🔄</span>
+                </button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="content-grid">
+                <section class="code-section">
+                    <div class="section-header">
+                        <h2 class="section-title">
+                            <span class="language-badge" id="language-badge">JavaScript</span>
+                            <span id="level-title">修复代码错误</span>
+                        </h2>
+                        <span class="difficulty-badge" id="difficulty-badge">简单</span>
+                    </div>
+                    
+                    <div class="error-type-indicator" id="error-type">
+                        <span class="error-icon">⚠️</span>
+                        <span class="error-text">错误类型：语法错误</span>
+                    </div>
+                    
+                    <div class="code-editor-container">
+                        <div class="code-editor" id="code-editor">
+                            <div class="line-numbers" id="line-numbers"></div>
+                            <pre class="code-content" id="code-content"><code></code></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="knowledge-card" id="knowledge-card">
+                        <div class="knowledge-header">
+                            <span class="knowledge-icon">📚</span>
+                            <h3 class="knowledge-title" id="knowledge-title">语法知识点</h3>
+                            <button class="knowledge-toggle" id="knowledge-toggle">
+                                <span class="toggle-icon">▼</span>
+                            </button>
+                        </div>
+                        <div class="knowledge-content" id="knowledge-content">
+                            <p class="knowledge-description" id="knowledge-description"></p>
+                            <div class="knowledge-example" id="knowledge-example"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="right-section">
+                    <div class="options-section">
+                        <div class="section-header">
+                            <h2 class="section-title">选择修复方案</h2>
+                            <button class="hint-btn" id="hint-btn">
+                                <span class="hint-icon">💡</span>
+                                <span>提示</span>
+                            </button>
+                        </div>
+                        <div class="options-list" id="options-list">
+                        </div>
+                    </div>
+                    
+                    <div class="sandbox-section">
+                        <div class="section-header">
+                            <h2 class="section-title">代码沙盒</h2>
+                            <button class="run-btn" id="run-btn">
+                                <span class="run-icon">▶️</span>
+                                <span>运行</span>
+                            </button>
+                        </div>
+                        <div class="sandbox-container">
+                            <div class="sandbox-code">
+                                <div class="sandbox-code-header">
+                                    <span class="sandbox-label">修复后的代码</span>
+                                </div>
+                                <pre class="sandbox-code-content" id="sandbox-code"><code></code></pre>
+                            </div>
+                            <div class="sandbox-output">
+                                <div class="sandbox-output-header">
+                                    <span class="sandbox-label">输出结果</span>
+                                </div>
+                                <div class="sandbox-output-content" id="sandbox-output">
+                                    <span class="output-placeholder">点击"运行"按钮执行代码...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="action-section">
+                        <button class="btn btn-primary" id="next-btn" disabled>
+                            <span>下一关</span>
+                            <span class="btn-icon">→</span>
+                        </button>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal" id="custom-level-modal">
+        <div class="modal-overlay" data-close-modal="custom-level-modal"></div>
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2 class="modal-title">创建自定义关卡</h2>
+                <button class="modal-close" data-close-modal="custom-level-modal">✕</button>
+            </div>
+            <div class="modal-body">
+                <form id="custom-level-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">关卡标题</label>
+                            <input type="text" class="form-input" name="title" required placeholder="例如：修复缩进错误">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">编程语言</label>
+                            <select class="form-select" name="language" required>
+                                <option value="javascript">JavaScript</option>
+                                <option value="python">Python</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">难度</label>
+                            <select class="form-select" name="difficulty" required>
+                                <option value="1">简单</option>
+                                <option value="2">中等</option>
+                                <option value="3">困难</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">错误类型</label>
+                        <input type="text" class="form-input" name="errorType" required placeholder="例如：括号不匹配">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">有错误的代码</label>
+                        <textarea class="form-textarea" name="brokenCode" required rows="6" placeholder="粘贴包含错误的代码..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">错误行号（从1开始）</label>
+                        <input type="number" class="form-input" name="errorLine" required min="1" value="1">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">正确的代码</label>
+                        <textarea class="form-textarea" name="correctCode" required rows="6" placeholder="粘贴修复后的正确代码..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">期望输出</label>
+                        <input type="text" class="form-input" name="expectedOutput" required placeholder="例如：Hello World">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">选项（标记正确答案）</label>
+                        <div id="options-builder">
+                            <div class="option-row">
+                                <input type="text" class="form-input option-text" placeholder="选项A" required>
+                                <label class="option-correct">
+                                    <input type="radio" name="correctOption" value="0" required>
+                                    <span>正确答案</span>
+                                </label>
+                                <button type="button" class="remove-option" disabled>✕</button>
+                            </div>
+                            <div class="option-row">
+                                <input type="text" class="form-input option-text" placeholder="选项B" required>
+                                <label class="option-correct">
+                                    <input type="radio" name="correctOption" value="1">
+                                    <span>正确答案</span>
+                                </label>
+                                <button type="button" class="remove-option">✕</button>
+                            </div>
+                            <div class="option-row">
+                                <input type="text" class="form-input option-text" placeholder="选项C" required>
+                                <label class="option-correct">
+                                    <input type="radio" name="correctOption" value="2">
+                                    <span>正确答案</span>
+                                </label>
+                                <button type="button" class="remove-option">✕</button>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-secondary btn-small" id="add-option-btn">+ 添加选项</button>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">知识点标题</label>
+                            <input type="text" class="form-input" name="knowledgeTitle" required placeholder="例如：JavaScript变量声明">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">知识点说明</label>
+                        <textarea class="form-textarea" name="knowledgeDesc" required rows="3" placeholder="解释这个语法点的重要性..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">知识点示例代码</label>
+                        <textarea class="form-textarea" name="knowledgeExample" rows="3" placeholder="正确用法的示例代码..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">提示信息</label>
+                        <input type="text" class="form-input" name="hint" placeholder="给玩家的提示...">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-close-modal="custom-level-modal">取消</button>
+                <button class="btn btn-secondary" id="preview-custom-btn">预览</button>
+                <button class="btn btn-primary" id="save-custom-btn">保存并开始</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="game-over-modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content modal-medium">
+            <div class="modal-body">
+                <div class="game-over-content">
+                    <div class="game-over-icon" id="game-over-icon">😢</div>
+                    <h2 class="game-over-title" id="game-over-title">游戏结束</h2>
+                    <p class="game-over-message" id="game-over-message">别灰心，再试一次吧！</p>
+                    <div class="game-over-stats">
+                        <div class="game-stat">
+                            <span class="game-stat-value" id="final-score">0</span>
+                            <span class="game-stat-label">最终得分</span>
+                        </div>
+                        <div class="game-stat">
+                            <span class="game-stat-value" id="levels-completed">0</span>
+                            <span class="game-stat-label">完成关卡</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-large" id="restart-game-btn">
+                        <span>重新开始</span>
+                        <span class="btn-icon">🔄</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="hint-modal">
+        <div class="modal-overlay" data-close-modal="hint-modal"></div>
+        <div class="modal-content modal-small">
+            <div class="modal-header">
+                <h2 class="modal-title">💡 提示</h2>
+                <button class="modal-close" data-close-modal="hint-modal">✕</button>
+            </div>
+            <div class="modal-body">
+                <p class="hint-text" id="hint-text"></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="js/utils/helpers.js"></script>
+    <script src="js/utils/storage.js"></script>
+    <script src="js/data/levels.js"></script>
+    <script src="js/game/state.js"></script>
+    <script src="js/game/engine.js"></script>
+    <script src="js/game/validator.js"></script>
+    <script src="js/sandbox/js-sandbox.js"></script>
+    <script src="js/sandbox/py-sandbox.js"></script>
+    <script src="js/ui/highlight.js"></script>
+    <script src="js/ui/animations.js"></script>
+    <script src="js/ui/renderer.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

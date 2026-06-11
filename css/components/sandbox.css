@@ -1,0 +1,117 @@
+.sandbox-container {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+}
+
+body.theme-dark .sandbox-container {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+}
+
+body.theme-light .sandbox-container {
+    box-shadow: var(--shadow-md);
+}
+
+.sandbox-code-header {
+    background-color: var(--bg-tertiary);
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-secondary);
+}
+
+.sandbox-output-header {
+    background-color: var(--bg-tertiary);
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-secondary);
+}
+
+.sandbox-code-content {
+    flex: 1;
+    padding: 12px;
+    overflow: auto;
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.6;
+    background-color: var(--code-bg);
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.sandbox-code-content code {
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+}
+
+.sandbox-output-content {
+    flex: 1;
+    padding: 12px;
+    overflow: auto;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.6;
+    background-color: var(--bg-primary);
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.output-placeholder {
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+.output-line {
+    display: block;
+    padding: 2px 0;
+}
+
+.output-line.stdout {
+    color: var(--text-primary);
+}
+
+.output-line.stderr {
+    color: var(--error-500);
+}
+
+.output-line.success {
+    color: var(--success-500);
+    font-weight: 500;
+}
+
+.output-line.error {
+    color: var(--error-500);
+}
+
+.output-line.info {
+    color: var(--primary-500);
+}
+
+.sandbox-output-content.running::after {
+    content: '⏳';
+    display: inline-block;
+    margin-left: 4px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.sandbox-code {
+    border-bottom: 1px solid var(--border-color);
+}
+
+.sandbox-output {
+    position: relative;
+}
+
+.sandbox-output::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border-color), transparent);
+}
